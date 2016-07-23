@@ -70,7 +70,7 @@ Esempio output::
 ## Tutte le corse della linea 101 in un giorno feriale, in una delle due direzioni previste, ordinate per numero corsa e orario
 
 ```SQL
-SELECT "stop_id","stop_code","stop_name","trip_id",arrival_time
+SELECT "stop_id","stop_name","trip_id",arrival_time
 FROM (SELECT "a"."stop_id" AS "stop_id", "a"."stop_code" AS "stop_code",
     "a"."stop_name" AS "stop_name", "b"."trip_id" AS "trip_id",
     "b"."stop_id" AS "stop_id_1",arrival_time
@@ -80,3 +80,20 @@ JOIN trips using ("trip_id")
 WHERE service_id="FR" and direction_id=0 and route_id=101
 order by trip_id,arrival_time
 ```
+
+Esempio di output:
+
+| stop_id | Nome fermata | trip_id | orario | 
+|---|---|---|---| 
+| 1970 | STADIO | 293 | 05:45:00 | 
+| 560 | CROCE ROSSA - DE GASPERI | 293 | 05:47:59 | 
+| 566 | CROCE ROSSA - VALDEMONE | 293 | 05:48:40 | 
+| 562 | CROCE ROSSA - EMILIA | 293 | 05:49:27 | 
+| 564 | CROCE ROSSA - STATUA | 293 | 05:50:34 | 
+| 1031 | LIBERTA' - LAZIO | 293 | 05:51:43 | 
+| 1029 | LIBERTA' - DON BOSCO | 293 | 05:52:38 | 
+| 1033 | LIBERTA' - MATTEOTTI | 293 | 05:53:27 | 
+| 1039 | LIBERTA' - UGDULENA | 293 | 05:54:31 | 
+| 1027 | LIBERTA' - D'ANNUNZIO | 293 | 05:55:19 | 
+| 1041 | LIBERTA' - VILLA PAINO | 293 | 05:56:17 | 
+| ... | ... | ... | ... |
