@@ -131,3 +131,18 @@ Esempio di output:
 | 412 | 1759 | ROMA - BELMONTE | 
 | 412 | 1770 | ROMA - STABILE | 
 | ... | ... | ... |
+
+## Numero di fermate per UPL
+
+Nota bene, la query di sotto non è applicabile al db di esempio, quindi al momento vale come spunto teorico
+
+```SQL
+SELECT a.*, b.Totale AS Popolazione, (("a"."totale" * 1.0) / ("b"."Totale" * 1.0)) AS fermatePop
+FROM (SELECT CAST("poligoni"."UPL" AS INTEGER) AS "UPL", nome, count(punti.geometry) AS totale, 
+CAST(ST_AREA(ST_Transform(poligoni.geometry,32633)) AS INTEGER) AS "Area(m2)"
+FROM "00UPL" as poligoni LEFT JOIN stops as punti
+ON st_contains(poligoni.geometry,punti.geometry) 
+GROUP BY poligoni.UPL) AS "a"
+JOIN "00PopolazioneUpl2011" as "b" using ("UPL")
+ORDER by "fermatePop" DESC
+```
