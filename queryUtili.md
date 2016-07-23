@@ -97,3 +97,37 @@ Esempio di output:
 | 1027 | LIBERTA' - D'ANNUNZIO | 293 | 05:55:19 | 
 | 1041 | LIBERTA' - VILLA PAINO | 293 | 05:56:17 | 
 | ... | ... | ... | ... |
+
+## Numero di passaggi per fermata
+
+```SQL
+SELECT count(*) AS "quantità", stop_id,"stop_name" FROM (SELECT * from (SELECT "a"."stop_id" AS "stop_id",
+    "a"."stop_name" AS "stop_name", "b"."trip_id", "b"."arrival_time"
+FROM "stops" AS "a"
+JOIN "stop_times" AS "b" USING ("stop_id")) AS "c"
+JOIN "trips" AS "b" USING ("trip_id")
+WHERE service_id="FR")
+group BY stop_id
+order by "quantità" DESC
+```
+
+Esempio di output:
+
+| Numero di passaggi | stop_id | Nome | 
+|---|---|---| 
+| 666 | 912 | INDIPENDENZA - PALAZZO REALE | 
+| 592 | 1037 | LIBERTA' - QUINTINO SELLA | 
+| 574 | 1985 | STAZIONE CENTRALE - PENSILINA INTERNA | 
+| 491 | 390 | CAVOUR | 
+| 478 | 2019 | TETI | 
+| 473 | 1492 | PIAZZA PAPA GIOVANNI PAOLO II | 
+| 473 | 2115 | VILLA SOFIA - CROCE ROSSA | 
+| 467 | 1582 | POLITEAMA - TURATI | 
+| 445 | 1035 | LIBERTA' - NOTARBARTOLO | 
+| 426 | 1605 | PRINCIPE DI SCALEA - MONDELLO | 
+| 426 | 1624 | REGINA ELENA - CIRCE | 
+| 426 | 1629 | REGINA ELENA - STABILIMENTO | 
+| 426 | 1630 | REGINA ELENA - TETI | 
+| 412 | 1759 | ROMA - BELMONTE | 
+| 412 | 1770 | ROMA - STABILE | 
+| ... | ... | ... |
