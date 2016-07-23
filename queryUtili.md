@@ -67,7 +67,7 @@ Esempio output::
 | 54 | [628](https://openamat.github.io/Products/viewroute.html?rotta=628) | SFERRACAVALLO - STADIO | 19761 | 
 | ... | ... | ... | ... |
 
-## Tutte le corse della linea 101 in un giorno feriale, in una delle due direzioni previste
+## Tutte le corse della linea 101 in un giorno feriale, in una delle due direzioni previste, ordinate per numero corsa e orario
 
 ```SQL
 SELECT "stop_id","stop_code","stop_name","trip_id",arrival_time
