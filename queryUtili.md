@@ -31,3 +31,36 @@ Esempio output:
 | 628P  | 13                  | 12                  | 1          | 
 | 704   | 45                  | 47                  | -2         | 
 | 731   | 45                  | 48                  | -3         | 
+
+## Numero di corse per rotta, in un giorno feriale in una delle due direzioni di marcia (più lunghezza della rotta)
+
+Query:
+
+```SQL
+SELECT quantità,"route_id" as Rotta,"route_long_name" AS Nome, CAST(ST_Length(ST_Transform(geometry,32633)) AS INTEGER) as "Lunghezza (m.)"
+FROM 
+(SELECT count(*) AS Quantità, "route_id"
+FROM "trips"
+where service_id="FR" AND direction_id=0
+GROUP BY route_id
+order by quantità desc)
+JOIN routes as rotte using ("route_id")
+order by Quantità DESC
+```
+
+Esempio output::
+
+| Quantità | Rotta | Nome | Lunghezza | 
+|---|---|---|---| 
+| 192 | [101](https://openamat.github.io/Products/viewroute.html?rotta=101) | STADIO - STAZIONE CENTRALE | 12373 | 
+| 96 | [806](https://openamat.github.io/Products/viewroute.html?rotta=806) | POLITEAMA - MONDELLO (TORRE) | 21391 | 
+| 80 | [ARANC](https://openamat.github.io/Products/viewroute.html?rotta=ARANC) | PORTA FELICE - INDIPENDENZA | 8315 | 
+| 75 | [84](https://openamat.github.io/Products/viewroute.html?rotta=84) | MONDELLO (TORRE) - VALDESI | 5476 | 
+| 72 | [237](https://openamat.github.io/Products/viewroute.html?rotta=237) | PARCHEGGIO ORETO - STAZIONE CENTRALE | 5160 | 
+| 64 | [102](https://openamat.github.io/Products/viewroute.html?rotta=102) | STAZ. NOTARBARTOLO - STAZIONE CENTRALE | 8037 | 
+| 63 | [109](https://openamat.github.io/Products/viewroute.html?rotta=109) | PARCHEGGIO BASILE - STAZIONE CENTRALE | 7442 | 
+| 60 | [EXPR](https://openamat.github.io/Products/viewroute.html?rotta=EXPR) | PARCHEGGIO BASILE - INDIPENDENZA | 4894 | 
+| 60 | [544](https://openamat.github.io/Products/viewroute.html?rotta=544) | JOHN LENNON - MONDELLO | 22543 | 
+| 55 | [309](https://openamat.github.io/Products/viewroute.html?rotta=309) | PARCHEGGIO BASILE - ROCCA | 13496 | 
+| 54 | [628](https://openamat.github.io/Products/viewroute.html?rotta=628) | SFERRACAVALLO - STADIO | 19761 | 
+| ... | ... | ... | ... |
