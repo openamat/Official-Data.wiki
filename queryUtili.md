@@ -1,4 +1,4 @@
-## Verificare differenze di numero di corse della stessa rotta in due direzioni
+## Verificare differenze di numero di corse della stessa rotta in due direzioni in un giorno feriale
 
 Query:
 
