@@ -1,3 +1,5 @@
+Salvo dove indicato diversamente, le query di sotto sono eseguite su un db SQLite, anzi SpatiaLite (SQLite con estensioni spaziali). A mo di esempio si può usare [questo db](https://github.com/openamat/Products/raw/master/data/20160722/amatdbgeoV9.sqlite).
+
 ## Verificare differenze di numero di corse della stessa rotta in due direzioni in un giorno feriale
 
 Query:
