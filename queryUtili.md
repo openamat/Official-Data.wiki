@@ -66,3 +66,17 @@ Esempio output::
 | 55 | [309](https://openamat.github.io/Products/viewroute.html?rotta=309) | PARCHEGGIO BASILE - ROCCA | 13496 | 
 | 54 | [628](https://openamat.github.io/Products/viewroute.html?rotta=628) | SFERRACAVALLO - STADIO | 19761 | 
 | ... | ... | ... | ... |
+
+## Tutte le corse della linea 101 in un giorno feriale, in una delle due direzioni previste
+
+```SQL
+SELECT "stop_id","stop_code","stop_name","trip_id",arrival_time
+FROM (SELECT "a"."stop_id" AS "stop_id", "a"."stop_code" AS "stop_code",
+    "a"."stop_name" AS "stop_name", "b"."trip_id" AS "trip_id",
+    "b"."stop_id" AS "stop_id_1",arrival_time
+FROM "stops" AS "a"
+JOIN "stop_times" AS "b" USING ("stop_id"))
+JOIN trips using ("trip_id")
+WHERE service_id="FR" and direction_id=0 and route_id=101
+order by trip_id,arrival_time
+```
