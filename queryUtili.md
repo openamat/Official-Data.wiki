@@ -150,7 +150,7 @@ ORDER by "fermatePop" DESC
 ## tutte le linee che passano da ogni fermata
 
 ```SQL
-SELECT "a".*,b.stop_name AS "nome",b.geometry
+SELECT "a".*,b.stop_name AS "nomeFermata",b.geometry
 FROM (SELECT stop_id,GROUP_CONCAT(route_id) AS linee
 FROM (SELECT stop_id,route_id
 FROM (SELECT "trip_id", "stop_id","route_id"
@@ -164,7 +164,7 @@ JOIN stops as "b" using("stop_id")
 
 Esempio di output:
 
-| stop_id | linee           | nome                          | 
+| stop_id | linee           | nomeFermata                   | 
 |---------|-----------------|-------------------------------| 
 | 1       | 104,118         | A. AMEDEO - COLONNA ROTTA     | 
 | 10      | 100             | ACC. A29 MONTE - WELLS        | 
