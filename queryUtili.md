@@ -146,3 +146,33 @@ GROUP BY poligoni.UPL) AS "a"
 JOIN "00PopolazioneUpl2011" as "b" using ("UPL")
 ORDER by "fermatePop" DESC
 ```
+
+## tutte le linee che passano da ogni fermata
+
+```SQL
+SELECT "a".*,b.stop_name AS "nome",b.geometry
+FROM (SELECT stop_id,GROUP_CONCAT(route_id) AS linee
+FROM (SELECT stop_id,route_id
+FROM (SELECT "trip_id", "stop_id","route_id"
+FROM "stop_times"
+JOIN trips using("trip_id")
+order by stop_id,trip_id)
+group by stop_id,route_id)
+group by stop_id) AS "a"
+JOIN stops as "b" using("stop_id")
+```
+
+Esempio di output:
+
+| stop_id | linee           | nome                          | 
+|---------|-----------------|-------------------------------| 
+| 1       | 104,118         | A. AMEDEO - COLONNA ROTTA     | 
+| 10      | 100             | ACC. A29 MONTE - WELLS        | 
+| 100     | 645,87          | APOLLO - AGLAIA               | 
+| 1002    | 534             | LEONARDO DA VINCI - SILVESTRI | 
+| 1004    | 513,H2          | LEONARDO DA VINCI - UDITORE   | 
+| 1006    | 107,603         | LEONI - FAVORITA              | 
+| 1007    | 107,603         | LEONI - FAVORITA              | 
+| 1008    | 243             | LEVRIERE - ANTILOPE           | 
+| 1009    | 243             | LEVRIERE - BASSOTTO           |
+| ...    | ...             | ...           |
